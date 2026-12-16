@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GAMEZONE – Ultimate Gaming Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080B12;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--tx:#E8ECF5;--mut:#8D97AD;--pu:#A855F7;--bl:#00D4FF;--gr:#39FF88;--hd:'Chakra Petch','Segoe UI',sans-serif;--bd:'Barlow','Segoe UI',sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 var(--bd);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3,.logo{font-family:var(--hd);margin:0;line-height:1.1}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sh h2{font-size:clamp(26px,4vw,38px)}.sh p{margin:6px 0 0;color:var(--mut)}
+.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px}
+.btn{border:1px solid var(--pu);background:transparent;padding:11px 22px;border-radius:10px;font-family:var(--hd);font-weight:600;letter-spacing:.04em;transition:.2s}
+.btn.p{background:linear-gradient(135deg,var(--pu),#6D28D9);border-color:transparent;box-shadow:0 0 22px rgba(168,85,247,.55)}
+.btn.p:hover{box-shadow:0 0 34px rgba(168,85,247,.9);transform:translateY(-2px)}
+.btn.b{border-color:var(--bl);color:var(--bl);box-shadow:inset 0 0 12px rgba(0,212,255,.15)}.btn.b:hover{background:rgba(0,212,255,.12);box-shadow:0 0 22px rgba(0,212,255,.5)}
+.btn.sm{padding:8px 12px;font-size:14px}
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(8,11,18,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.logo{font-size:24px;font-weight:700;letter-spacing:.06em;color:var(--bl);text-shadow:0 0 12px var(--bl),0 0 30px rgba(0,212,255,.5)}.logo b{color:var(--pu);text-shadow:0 0 12px var(--pu)}
+.links{display:flex;gap:22px;margin-left:12px}.links a{color:var(--mut);font-weight:500;transition:.2s}.links a:hover{color:var(--bl);text-shadow:0 0 10px var(--bl)}
+.sp{flex:1}
+.search{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 12px;width:220px}
+.search input{background:none;border:0;color:var(--tx);padding:9px 6px;width:100%;font:inherit}.search input:focus{outline:0}.search:focus-within{border-color:var(--bl);box-shadow:0 0 14px rgba(0,212,255,.35)}
+.ib{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;display:grid;place-items:center;position:relative;font-size:18px}.ib:hover{border-color:var(--gr);box-shadow:0 0 14px rgba(57,255,136,.4)}
+.cnt{position:absolute;top:-6px;right:-6px;background:var(--gr);color:#041008;font:700 11px var(--hd);min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
+.burger{display:none}
+@media(max-width:900px){.links{position:absolute;top:68px;left:0;right:0;flex-direction:column;background:rgba(8,11,18,.97);padding:18px 20px;border-bottom:1px solid var(--line);display:none;margin:0}.links.open{display:flex}.burger{display:grid}.search{width:auto;flex:1}.nav .lg{display:none}}
+/* hero */
+.hero{position:relative;padding:70px 0 90px;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:fl 9s ease-in-out infinite alternate;pointer-events:none}
+.o1{width:420px;height:420px;background:var(--pu);top:-120px;left:-100px}.o2{width:380px;height:380px;background:var(--bl);right:-80px;top:80px;animation-delay:-4s;opacity:.35}
+.grid-bg{position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 70%);opacity:.5}
+@keyframes fl{to{transform:translate(40px,30px) scale(1.15)}}
+.hg{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,82px);font-weight:700;letter-spacing:-.01em;text-shadow:0 0 40px rgba(168,85,247,.45)}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--bl),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;max-width:520px;margin:20px 0 30px}.hb{display:flex;gap:14px;flex-wrap:wrap}
+.hv{padding:26px;animation:none;perspective:900px;box-shadow:0 0 60px rgba(168,85,247,.35);border-color:rgba(168,85,247,.5)}
+.hv svg{width:100%;height:auto;display:block}.hv .tag{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--hd)}
+@media(max-width:900px){.hg{grid-template-columns:1fr}}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}
+.cat{padding:20px 12px;text-align:center;transition:.25s;cursor:pointer}.cat:hover{transform:translateY(-6px);border-color:var(--bl);box-shadow:0 0 26px rgba(0,212,255,.4)}
+.cat svg{width:64px;height:64px}.cat h3{font-size:15px;margin-top:10px;font-weight:600}
+/* products */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{overflow:hidden;position:relative;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);border-color:var(--pu);box-shadow:0 0 30px rgba(168,85,247,.45)}
+.img{aspect-ratio:4/3;display:grid;place-items:center;cursor:pointer;position:relative}.img svg{width:78%;height:auto;transition:.3s}.card:hover .img svg{transform:scale(1.08)}
+.off{position:absolute;top:12px;left:12px;background:var(--gr);color:#041008;font:700 13px var(--hd);padding:3px 9px;border-radius:6px}
+.wl{position:absolute;top:10px;right:10px;background:rgba(8,11,18,.6);border:1px solid var(--line);border-radius:50%;width:36px;height:36px;font-size:17px;color:var(--mut)}.wl.on{color:#FF3D81;border-color:#FF3D81;box-shadow:0 0 14px rgba(255,61,129,.6)}
+.cb{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}.cb h3{font-size:17px;font-weight:600;cursor:pointer}.cb small{color:var(--mut)}
+.st{color:#FFC93C;letter-spacing:2px;font-size:14px}.st i{color:var(--mut);font-style:normal;font-size:12px;letter-spacing:0;margin-left:6px}
+.pr{display:flex;align-items:baseline;gap:10px}.pr b{font:700 22px var(--hd);color:var(--bl)}.pr s{color:var(--mut)}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+/* shop */
+.fb{display:flex;gap:14px;flex-wrap:wrap;padding:16px;margin-bottom:24px;align-items:center}
+.fb label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}
+.fb select,.fb input[type=text]{background:#0E1320;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}
+.fb input[type=range]{accent-color:var(--pu);width:170px}
+.more{text-align:center;margin-top:30px}
+/* deals */
+.deal{position:relative;overflow:hidden;padding:44px;text-align:center;border:1px solid var(--pu);box-shadow:0 0 50px rgba(168,85,247,.45),inset 0 0 50px rgba(0,212,255,.12);background:linear-gradient(120deg,rgba(168,85,247,.25),rgba(0,212,255,.15))}
+.deal h2{font-size:clamp(28px,5vw,50px);text-shadow:0 0 24px var(--pu)}.deal p{color:var(--mut);margin:10px 0 24px}
+.cd{display:flex;gap:12px;justify-content:center;margin-bottom:26px}.cd div{background:rgba(8,11,18,.7);border:1px solid var(--bl);border-radius:12px;padding:12px 6px;min-width:76px;box-shadow:0 0 16px rgba(0,212,255,.35)}
+.cd b{display:block;font:700 32px var(--hd);color:var(--bl)}.cd span{font-size:12px;color:var(--mut)}
+/* about */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.why .glass{padding:24px}.why .em{font-size:28px}.why h3{font-size:18px;margin:10px 0 6px}.why p{margin:0;color:var(--mut)}
+.intro{max-width:720px;color:var(--mut);font-size:18px;margin:0 0 30px}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.rv .glass{padding:22px}.rv p{color:var(--mut);margin:10px 0 14px}.rv b{font-family:var(--hd)}
+.nl{padding:44px;text-align:center;border-color:var(--gr);box-shadow:0 0 40px rgba(57,255,136,.2)}.nl h2{font-size:32px}.nl p{color:var(--mut)}
+.nl form{display:flex;gap:10px;max-width:480px;margin:22px auto 0}.nl input{flex:1;background:#0E1320;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font:inherit;min-width:0}.nl input:focus{border-color:var(--gr);outline:0;box-shadow:0 0 14px rgba(57,255,136,.4)}
+.nl .btn{border-color:var(--gr);background:var(--gr);color:#041008}
+footer{border-top:1px solid var(--line);padding:44px 0 30px;margin-top:40px}.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}.fg h3{font-size:15px;margin-bottom:12px}.fg a,.fg p{display:block;color:var(--mut);margin:0 0 8px}.fg a:hover{color:var(--bl)}.cp{text-align:center;color:var(--mut);margin-top:30px;font-size:14px}
+@media(max-width:700px){.fg{grid-template-columns:1fr 1fr}}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:80;display:none}.ov.on{display:block}
+.side{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#0B0F19;border-left:1px solid var(--pu);box-shadow:0 0 50px rgba(168,85,247,.4);z-index:90;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.side.on{transform:none}
+.side header{position:static;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}.side h2{font-size:22px}
+.ci{flex:1;overflow:auto;padding:0 20px}.row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .t{width:64px;height:64px;border-radius:10px;display:grid;place-items:center}.row .t svg{width:70%}.row h4{margin:0;font-size:15px}.row small{color:var(--mut)}
+.q{display:flex;align-items:center;gap:8px;margin-top:6px}.q button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--panel)}.q button:hover{border-color:var(--bl)}
+.rm{background:none;border:0;color:#FF5C7A;font-size:13px}
+.cf{padding:20px;border-top:1px solid var(--line);padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.cf div{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--mut)}.cf .tot{color:var(--tx);font:700 20px var(--hd)}
+.md{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:16px;overflow:auto}.md.on{display:grid}
+.mb{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;background:#0B0F19;border:1px solid var(--pu);box-shadow:0 0 60px rgba(168,85,247,.45);border-radius:18px;padding:26px}
+.x{position:absolute;top:12px;right:12px;z-index:2}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:26px}.pd .img{border-radius:14px;cursor:default}.pd h2{font-size:30px;margin-bottom:8px}.pd p{color:var(--mut)}
+.sp2{width:100%;border-collapse:collapse;margin:14px 0}.sp2 td{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.sp2 td:first-child{color:var(--mut);width:42%}
+.qs{display:flex;align-items:center;gap:10px;margin:14px 0}.rel{margin-top:26px}.rel h3{margin-bottom:12px}.rel .pg{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.rel .card .cb{padding:10px}.rel h3.n{font-size:14px}
+@media(max-width:700px){.pd{grid-template-columns:1fr}}
+.auth{max-width:380px;margin:auto}.auth input{width:100%;background:#0E1320;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);margin:6px 0;font:inherit}.auth h2{margin-bottom:12px}
+.fsw{height:6px;background:var(--line);border-radius:4px;overflow:hidden;display:block!important}.fsw i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--gr));box-shadow:0 0 10px var(--gr);transition:width .4s}
+.cpn input{flex:1;min-width:0;background:#0E1320;border:1px solid var(--line);border-radius:8px;padding:9px;color:var(--tx);font:inherit}.cpn input:focus{border-color:var(--gr);outline:0}
+.ib.on{color:#FF3D81;border-color:#FF3D81;box-shadow:0 0 14px rgba(255,61,129,.6)}.cd b{font-variant-numeric:tabular-nums}
+/* 3D */
+.card,.cat,.hv{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
+.card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.cat:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.card{overflow:visible}.card .img{border-radius:16px 16px 0 0;transform-style:preserve-3d}
+.img::before{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 14px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 100%;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);pointer-events:none}
+.img svg{position:relative}.card .img svg{transform:translateZ(46px)}.card:hover .img svg{transform:translateZ(64px) scale(1.1)}
+.off,.wl{transform:translateZ(60px)}
+.card::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 55%);opacity:0;transition:.2s}.card.tl::after{opacity:1}
+#heroImg{transform-style:preserve-3d;animation:spin 7s ease-in-out infinite alternate}#heroImg svg{filter:drop-shadow(0 0 22px #A855F7) drop-shadow(0 0 46px #00D4FF)}
+@keyframes spin{from{transform:rotateY(-22deg) rotateX(4deg)}to{transform:rotateY(22deg) rotateX(-4deg) translateY(-10px)}}
+/* themes */
+:root{--sf:#0B0F19;--in:#0E1320;--hbg:rgba(8,11,18,.9);--g1:rgba(168,85,247,.45)}
+[data-theme=inferno]{--bg:#0F0807;--pu:#FF5A1F;--bl:#FFB300;--gr:#FF3D6E;--sf:#170C09;--in:#1D100C;--hbg:rgba(15,8,7,.9);--g1:rgba(255,90,31,.45)}
+[data-theme=matrix]{--bg:#050B07;--pu:#00C853;--bl:#2CFFB0;--gr:#C6FF00;--sf:#08130C;--in:#0C1A11;--hbg:rgba(5,11,7,.9);--g1:rgba(0,200,83,.45)}
+[data-theme=arctic]{color-scheme:light;--bg:#EEF2FA;--tx:#0B1020;--mut:#55607A;--panel:rgba(255,255,255,.72);--line:rgba(15,25,50,.14);--pu:#7C3AED;--bl:#0077C2;--gr:#00A86B;--sf:#FFFFFF;--in:#FFFFFF;--hbg:rgba(238,242,250,.92);--g1:rgba(124,58,237,.3)}
+[data-theme=arctic] .logo,[data-theme=arctic] h1{text-shadow:none}
+html,body{background:var(--bg)}body::before{background:var(--bg)}
+header{background:var(--hbg)}@media(max-width:900px){.links{background:var(--hbg)}}
+.side,.mb{background:var(--sf)}.side{border-left-color:var(--pu)}.mb{border-color:var(--pu)}
+.fb select,.fb input[type=text],.cpn input,.nl input,.auth input,.toast{background:var(--in);color:var(--tx)}
+.cd div{background:var(--hbg)}
+.btn.p{box-shadow:0 0 22px var(--g1)}.btn.p:hover{box-shadow:0 0 34px var(--g1)}
+.card:hover,.hv,.side,.mb{box-shadow:0 0 34px var(--g1)}.hv{border-color:var(--pu)}
+.deal{box-shadow:0 0 50px var(--g1);background:linear-gradient(120deg,color-mix(in srgb,var(--pu) 25%,transparent),color-mix(in srgb,var(--bl) 15%,transparent))}
+.nl .btn,.off{color:#06100A}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:#0E1320;border:1px solid var(--gr);box-shadow:0 0 20px rgba(57,255,136,.4);padding:12px 20px;border-radius:10px;z-index:120;transition:.3s}.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav">
+<a href="#home" class="logo">GAME<b>ZONE</b></a>
+<nav class="links" id="links"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#deals">Deals</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="sp"></div>
+<label class="search"><span aria-hidden="true">🔍</span><input id="gs" type="search" placeholder="Search gear" aria-label="Search products"></label>
+<button class="ib" id="cartBtn" aria-label="Open cart">🛒<span class="cnt" id="cnt">0</span></button>
+<button class="ib" id="wlBtn" aria-label="Show wishlist only" title="Wishlist">♥</button><button class="ib" id="thBtn" aria-label="Change theme" title="Theme">🎨</button><button class="ib" id="curBtn" aria-label="Switch currency" title="Currency" style="font:700 12px var(--hd)">USD</button><button class="btn p sm lg" id="loginBtn">Login / Register</button>
+<button class="ib burger" id="burger" aria-label="Menu">☰</button>
+</div></header>
+
+<main id="home">
+<div class="hero"><div class="grid-bg"></div><div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap hg"><div>
+<h1>LEVEL UP YOUR <span>GAMING EXPERIENCE</span></h1>
+<p>Rigs, peripherals and chairs built for ranked nights and long sessions. Free shipping on orders over $99.</p>
+<div class="hb"><a class="btn p" href="#shop">SHOP NOW</a><a class="btn b" href="#featured">EXPLORE PRODUCTS</a></div></div>
+<div class="glass hv"><div id="heroImg"></div><div class="tag"><span>Phantom X9 Gaming PC</span><b style="color:var(--gr)">RTX 5080 · 64GB</b></div></div>
+</div></div>
+
+<section id="categories"><div class="wrap"><div class="sh"><div><h2>Shop by category</h2><p>Pick your gear type to filter the store.</p></div></div><div class="cats" id="cats"></div></div></section>
+<section id="featured" style="padding-top:0"><div class="wrap"><div class="sh"><div><h2>Featured products</h2><p>Top-rated picks, ready to ship.</p></div></div><div class="pg" id="feat"></div></div></section>
+
+<section id="shop"><div class="wrap"><div class="sh"><div><h2>Shop</h2><p id="rc"></p></div></div>
+<div class="glass fb">
+<label>Search<input type="text" id="q" placeholder="Name or keyword"></label>
+<label>Category<select id="fc"></select></label>
+<label>Max price: <b id="pv" style="color:var(--bl)"></b><input type="range" id="fp" min="20" max="3000" step="10" value="3000"></label>
+<label>Sort by<select id="fs"><option value="pop">Popularity</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rt">Rating</option></select></label>
+<button class="btn sm" id="reset">Reset filters</button></div>
+<div class="pg" id="grid"></div><div class="more"><button class="btn b" id="more">Load more</button></div></div></section>
+
+<section id="deals"><div class="wrap"><div class="glass deal"><h2>WEEKEND FLASH SALE · UP TO 40% OFF</h2><p>Limited-time prices on headsets, monitors and chairs.</p>
+<div class="cd"><div><b id="d">00</b><span>Days</span></div><div><b id="h">00</b><span>Hours</span></div><div><b id="m">00</b><span>Minutes</span></div><div><b id="s">00</b><span>Seconds</span></div></div>
+<button class="btn p" id="dealBtn">SHOP DEALS</button></div></div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap"><div class="sh"><div><h2>About GAMEZONE</h2></div></div>
+<p class="intro">GAMEZONE is run by players who got tired of guessing which gear is worth the money. We stock tested hardware from the brands competitive gamers use, price it fairly, and back every order with real support.</p>
+<div class="why"><div class="glass"><div class="em">🏆</div><h3>Quality products</h3><p>Every item is checked before it ships and covered by a 2-year warranty.</p></div><div class="glass"><div class="em">🚀</div><h3>Fast delivery</h3><p>Orders leave our warehouse in 24 hours with tracked shipping.</p></div><div class="glass"><div class="em">🔒</div><h3>Secure payments</h3><p>Encrypted checkout with cards, wallets and cash on delivery.</p></div><div class="glass"><div class="em">🎧</div><h3>Customer support</h3><p>Talk to a human, 7 days a week, from 9am to midnight.</p></div></div></div></section>
+
+<section id="reviews" style="padding-top:0"><div class="wrap"><div class="sh"><div><h2>What gamers say</h2></div></div><div class="rv" id="rv"></div></div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="glass nl"><h2>Get drops before everyone else</h2><p>New releases and flash sales, once a week. No spam.</p>
+<form id="nf"><input type="email" required placeholder="you@email.com" aria-label="Email address"><button class="btn">Subscribe</button></form></div></div></section>
+</main>
+
+<footer><div class="wrap"><div class="fg"><div><a href="#home" class="logo">GAME<b>ZONE</b></a><p style="margin-top:10px">Ultimate Gaming Store. Gear up. Play harder.</p></div>
+<div><h3>Quick links</h3><a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#deals">Deals</a></div>
+<div><h3>Company</h3><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+<div><h3>Support</h3><p>support@gamezone.store</p><p>Daily, 9am–midnight</p></div></div>
+<div class="cp">© 2026 GAMEZONE. All rights reserved.</div></div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="side" id="side" aria-label="Shopping cart"><header><h2>Your cart</h2><button class="ib" id="cx" aria-label="Close cart">✕</button></header><div class="ci" id="ci"></div>
+<div class="cf"><small id="fst" style="display:block"></small><div class="fsw"><i id="fsb"></i></div><div class="cpn"><input id="cin" placeholder="Coupon code (try GAMER10)" aria-label="Coupon code"><button class="btn sm" id="cap">Apply</button></div><div><span>Subtotal</span><span id="sub">$0</span></div><div id="dr" style="display:none;color:var(--gr)"><span>Coupon GAMER10 (−10%)</span><span id="dv"></span></div><div><span>Shipping</span><span id="ship">$0</span></div><div class="tot"><span>Total</span><span id="tot">$0</span></div><button class="btn p" style="width:100%;margin-top:8px" id="co">Checkout</button></div></aside>
+<div class="md" id="md"><div class="mb"><button class="ib x" id="mx" aria-label="Close">✕</button><div id="mc"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P={
+pc:['Gaming PCs','<rect x="30" y="8" width="60" height="104" rx="8"/><circle cx="60" cy="40" r="14"/><path d="M42 72h36M42 84h36M42 96h20"/>'],
+lap:['Gaming Laptops','<rect x="22" y="22" width="76" height="52" rx="5"/><path d="M8 88h104l-8 10H16zM44 48l12-10 12 10"/>'],
+kb:['Gaming Keyboards','<rect x="6" y="30" width="108" height="60" rx="8"/><path d="M20 46h8M36 46h8M52 46h8M68 46h8M84 46h8M20 60h8M36 60h8M52 60h8M68 60h8M84 60h8M30 76h60"/>'],
+ms:['Gaming Mice','<path d="M60 8c-20 0-30 14-30 36v28c0 22 12 40 30 40s30-18 30-40V44C90 22 80 8 60 8zM60 8v36M30 44h60"/>'],
+hs:['Gaming Headsets','<path d="M22 70V58a38 38 0 0 1 76 0v12"/><rect x="14" y="66" width="20" height="34" rx="8"/><rect x="86" y="66" width="20" height="34" rx="8"/><path d="M34 100q0 10 24 10"/>'],
+mn:['Gaming Monitors','<rect x="8" y="16" width="104" height="66" rx="6"/><path d="M60 82v18M36 104h48M20 66l24-20 20 14 26-22"/>'],
+ch:['Gaming Chairs','<path d="M42 8h36l6 50H36zM30 58h60v16H30zM60 74v22M34 108l26-12 26 12"/>'],
+ct:['Gaming Controllers','<path d="M34 34h52c16 0 26 30 28 52 1 10-10 14-18 6L84 78H36L24 92c-8 8-19 4-18-6 2-22 12-52 28-52zM38 50v16M30 58h16M84 54h.1M92 62h.1"/>']};
+let gi=0,HS=0;
+const ART={
+pc:a=>`<rect x="62" y="8" width="78" height="132" rx="9" fill="url(#B)" stroke="#4B5573"/><rect x="68" y="14" width="64" height="120" rx="5" fill="#070A12"/>`+[40,76,112].map(y=>`<circle cx="100" cy="${y}" r="16" fill="#05070C" stroke="${a}" stroke-width="3"/><path d="M100 ${y-12}v24M88 ${y}h24M91.5 ${y-8.5}l17 17M108.5 ${y-8.5}l-17 17" stroke="${a}" stroke-width="1.6" opacity=".6"/><circle cx="100" cy="${y}" r="4" fill="${a}"/>`).join('')+`<rect x="134" y="20" width="3" height="108" rx="1.5" fill="${a}"/><rect x="70" y="140" width="10" height="6" rx="2" fill="#222"/><rect x="122" y="140" width="10" height="6" rx="2" fill="#222"/>`,
+lap:a=>`<rect x="38" y="16" width="124" height="86" rx="7" fill="url(#B)" stroke="#4B5573"/><rect x="43" y="21" width="114" height="76" rx="3" fill="url(#S)"/><path d="M43 80Q80 60 110 74T157 60V97H43Z" fill="${a}" opacity=".35"/><rect x="52" y="30" width="40" height="5" rx="2" fill="#fff" opacity=".7"/><rect x="52" y="40" width="26" height="4" rx="2" fill="#fff" opacity=".4"/><path d="M14 108H186L174 122H26Z" fill="url(#M)"/><rect x="82" y="110" width="36" height="6" rx="3" fill="#0b0e17"/><rect x="26" y="119" width="148" height="3" fill="${a}" opacity=".8"/>`,
+kb:(a,h)=>{let k='';for(let r=0;r<5;r++)for(let c=0;c<(r==4?3:13);c++){const w=r==4?(c==1?78:16):11,x=r==4?(c==1?58:(c?144:36)):22+c*12.6;k+=`<rect x="${x}" y="${50+r*14}" width="${w}" height="11" rx="2.5" fill="#0B0E17" stroke="hsl(${h+c*14},100%,62%)" stroke-width="1.6"/>`}return `<path d="M14 40H186L194 128H6Z" fill="url(#B)" stroke="#4B5573"/>`+k},
+ms:a=>`<path d="M100 12C72 12 58 38 58 76c0 40 16 68 42 68s42-28 42-68c0-38-14-64-42-64Z" fill="url(#B)" stroke="#4B5573"/><path d="M100 12v62M58 74Q100 88 142 74" stroke="#4B5573" fill="none"/><rect x="95.5" y="28" width="9" height="22" rx="4.5" fill="${a}"/><path d="M62 96Q66 128 100 140Q82 124 64 96Z" fill="${a}" opacity=".8"/><path d="M138 96Q134 128 100 140Q118 124 136 96Z" fill="${a}" opacity=".8"/>`,
+hs:a=>`<path d="M44 90A56 56 0 0 1 156 90" fill="none" stroke="url(#M)" stroke-width="10" stroke-linecap="round"/><path d="M44 90A56 56 0 0 1 156 90" fill="none" stroke="${a}" stroke-width="2" opacity=".7" transform="translate(0,-5)"/><rect x="28" y="74" width="34" height="58" rx="15" fill="url(#B)" stroke="#4B5573"/><rect x="138" y="74" width="34" height="58" rx="15" fill="url(#B)" stroke="#4B5573"/><circle cx="45" cy="103" r="9" fill="none" stroke="${a}" stroke-width="3"/><circle cx="155" cy="103" r="9" fill="none" stroke="${a}" stroke-width="3"/><path d="M36 128Q34 150 66 148" fill="none" stroke="#3A4256" stroke-width="4" stroke-linecap="round"/><circle cx="68" cy="148" r="5" fill="${a}"/>`,
+mn:a=>`<rect x="20" y="14" width="160" height="96" rx="7" fill="url(#B)" stroke="#4B5573"/><rect x="25" y="19" width="150" height="82" rx="3" fill="url(#S)"/><path d="M25 82Q60 56 95 76T175 52V101H25Z" fill="${a}" opacity=".4"/><circle cx="140" cy="40" r="11" fill="${a}" opacity=".8"/><rect x="92" y="110" width="16" height="26" fill="url(#M)"/><path d="M60 146Q100 130 140 146V150H60Z" fill="url(#M)"/><rect x="70" y="147" width="60" height="2" fill="${a}"/>`,
+ch:a=>`<path d="M72 8H128Q138 8 136 22L130 78H70L64 22Q62 8 72 8Z" fill="url(#B)" stroke="#4B5573"/><path d="M74 12L70 78H80L82 12ZM126 12L130 78H120L118 12Z" fill="${a}" opacity=".85"/><rect x="84" y="14" width="32" height="16" rx="8" fill="#0B0E17" stroke="#4B5573"/><rect x="60" y="82" width="80" height="22" rx="10" fill="url(#B)" stroke="#4B5573"/><rect x="42" y="68" width="10" height="26" rx="4" fill="url(#M)"/><rect x="148" y="68" width="10" height="26" rx="4" fill="url(#M)"/><rect x="95" y="104" width="10" height="24" fill="url(#M)"/><path d="M100 128L50 144M100 128L150 144M100 128V148" stroke="#4B5573" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="148" r="5" fill="#222"/><circle cx="150" cy="148" r="5" fill="#222"/>`,
+ct:a=>`<path d="M58 44H142C164 44 180 88 182 114C183 132 166 136 156 122L146 106H54L44 122C34 136 17 132 18 114C20 88 36 44 58 44Z" fill="url(#B)" stroke="#4B5573"/><path d="M62 70H78M70 62V78" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/><circle cx="130" cy="62" r="5" fill="#3DDC84"/><circle cx="142" cy="72" r="5" fill="#FF5C7A"/><circle cx="118" cy="72" r="5" fill="#4DA3FF"/><circle cx="130" cy="82" r="5" fill="#FFC93C"/><circle cx="80" cy="94" r="11" fill="#070A12" stroke="${a}" stroke-width="2.5"/><circle cx="120" cy="94" r="11" fill="#070A12" stroke="${a}" stroke-width="2.5"/><rect x="92" y="58" width="16" height="4" rx="2" fill="${a}"/>`};
+const icon=(c,h,col)=>{const id='g'+(gi++),a=col||`hsl(${h+HS},100%,62%)`,art=ART[c](a,h+HS).replace(/url\(#(\w)\)/g,`url(#$1${id})`);
+return `<svg viewBox="0 0 200 160" style="overflow:visible"><defs><linearGradient id="B${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A5370"/><stop offset=".5" stop-color="#1A1F30"/><stop offset="1" stop-color="#0B0E17"/></linearGradient><linearGradient id="M${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A94B0"/><stop offset="1" stop-color="#232A3E"/></linearGradient><linearGradient id="S${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}" stop-opacity=".9"/><stop offset="1" stop-color="#0A0D18"/></linearGradient><radialGradient id="F${id}"><stop offset="0" stop-color="${a}" stop-opacity=".7"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient></defs><ellipse cx="100" cy="152" rx="70" ry="8" fill="url(#F${id})"/><g style="filter:drop-shadow(0 0 9px ${a})">${art}</g></svg>`};
+const icon0=(c,h,col)=>{const id='g'+(gi++),a=col||`hsl(${h},100%,66%)`,b=`hsl(${(h+55)%360},100%,56%)`,s=P[c][1];
+return `<svg viewBox="0 0 130 135" fill="none" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${id}s"><stop offset="0" stop-color="${a}" stop-opacity=".65"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient></defs><ellipse cx="62" cy="126" rx="48" ry="7" fill="url(#${id}s)"/><g transform="translate(7,7)" stroke="${b}" stroke-width="3.5" opacity=".4" fill="${b}" fill-opacity=".3">${s}</g><g stroke="url(#${id})" stroke-width="3.5" fill="url(#${id})" fill-opacity=".2" style="filter:drop-shadow(0 0 7px ${a})">${s}</g><g stroke="#fff" stroke-width="1" opacity=".55" transform="translate(-1.5,-1.5)">${s}</g></svg>`};
+const bg=h=>`background:radial-gradient(circle at 50% 38%,hsla(${h+HS},90%,55%,.38),transparent 62%),linear-gradient(180deg,#141A33,#090D19)`;
+const D=[
+['Phantom X9 Gaming PC','pc',2399,20,4.9,98,'Liquid-cooled tower with RTX 5080 and 64GB DDR5.',['GPU','RTX 5080 16GB'],['RAM','64GB DDR5']],
+['Nova Core Gaming PC','pc',1499,15,4.7,80,'1440p powerhouse for every modern title.',['GPU','RTX 5060 Ti'],['RAM','32GB DDR5']],
+['Vortex 16 Gaming Laptop','lap',1899,18,4.8,92,'16" 240Hz OLED laptop with desktop-class graphics.',['Display','16" QHD OLED 240Hz'],['GPU','RTX 5070']],
+['Scout 15 Gaming Laptop','lap',1099,12,4.5,70,'Slim 15" laptop for esports and study alike.',['Display','15.6" FHD 165Hz'],['GPU','RTX 4050']],
+['Striker TKL Keyboard','kb',129,25,4.8,90,'Hot-swappable linear switches with per-key RGB.',['Switches','Linear, hot-swap'],['Layout','Tenkeyless']],
+['Apex 100 Mechanical Keyboard','kb',99,10,4.4,66,'Full-size mechanical board with a volume wheel.',['Switches','Tactile brown'],['Layout','Full size']],
+['Viper Pro Wireless Mouse','ms',89,22,4.9,95,'54g ultralight mouse with 8K polling.',['Sensor','30K DPI optical'],['Weight','54g']],
+['Razor Edge Mouse','ms',49,10,4.3,60,'Ergonomic wired mouse with 8 buttons.',['Sensor','16K DPI'],['Buttons','8 programmable']],
+['Echo 7.1 Wireless Headset','hs',149,28,4.7,88,'Low-latency wireless audio with a detachable mic.',['Audio','7.1 surround'],['Battery','45 hours']],
+['Pulse Stereo Headset','hs',59,12,4.2,55,'Lightweight wired headset with memory-foam pads.',['Audio','Stereo 50mm'],['Connection','3.5mm / USB']],
+['Horizon 27" 240Hz Monitor','mn',449,30,4.8,86,'27" QHD IPS with 1ms response and G-Sync.',['Panel','27" QHD IPS'],['Refresh','240Hz']],
+['Ultra 34" Curved Monitor','mn',699,20,4.7,72,'34" ultrawide curved panel for total immersion.',['Panel','34" WQHD VA'],['Refresh','165Hz']],
+['Throne Elite Chair','ch',379,35,4.8,84,'Ergonomic chair with 4D armrests and lumbar support.',['Recline','90°–165°'],['Max load','150kg']],
+['Comfort Racer Chair','ch',229,18,4.4,58,'Breathable mesh chair with adjustable headrest.',['Material','Mesh'],['Max load','120kg']],
+['Titan Pro Controller','ct',139,20,4.9,91,'Pro controller with back paddles and Hall-effect sticks.',['Sticks','Hall-effect'],['Battery','30 hours']],
+['Flex Wireless Controller','ct',59,10,4.5,64,'Wireless pad for PC, console and mobile.',['Connection','Bluetooth / USB'],['Battery','20 hours']],
+['Quantum RGB Keyboard','kb',169,15,4.6,74,'Wireless 75% board with gasket mount and RGB.',['Switches','Linear, lubed'],['Layout','75%']],
+['Ghost Mouse Pad XL','ms',29,20,4.6,69,'Extended low-friction pad with stitched edges.',['Size','900 × 400mm'],['Base','Non-slip rubber']],
+['Zenith 32" 4K Monitor','mn',849,22,4.7,76,'32" 4K 144Hz mini-LED with HDR1000.',['Panel','32" 4K mini-LED'],['Refresh','144Hz']],
+['Arc Streamer Headset','hs',199,25,4.6,71,'Studio-quality mic and ANC for streamers.',['Audio','ANC, 7.1'],['Mic','Cardioid boom']],
+['Blade 17 Gaming Laptop','lap',2599,16,4.9,89,'17" flagship laptop with RTX 5090 and mini-LED.',['Display','17" 4K mini-LED'],['GPU','RTX 5090']],
+['Command Pro Gaming PC','pc',3299,14,4.9,82,'Workstation-grade rig for gaming and streaming.',['GPU','RTX 5090 32GB'],['RAM','128GB DDR5']],
+['Slate Gaming Chair XL','ch',329,15,4.5,61,'Wide-seat chair for taller players, with cooling gel.',['Recline','Up to 160°'],['Max load','180kg']]
+].map((a,i)=>({id:i,n:a[0],c:a[1],o:a[2],d:a[3],p:Math.round(a[2]*(1-a[3]/100)),r:a[4],pop:a[5],desc:a[6],sp:[a[7],a[8]],h:[270,190,150,310,200,260,170,290][['pc','lap','kb','ms','hs','mn','ch','ct'].indexOf(a[1])]+(i%3)*28}));
+let cur='USD',coupon=false,WL=false;
+const $m=n=>cur==='PKR'?'Rs '+Math.round(n*280).toLocaleString('en-PK'):'$'+n.toLocaleString('en-US');
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+let cart={},wish={},shown=8;
+try{cart=JSON.parse(localStorage.getItem('gz-cart'))||{};wish=JSON.parse(localStorage.getItem('gz-wish'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('gz-cart',JSON.stringify(cart));localStorage.setItem('gz-wish',JSON.stringify(wish))}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+function cardHTML(p){return `<article class="glass card"><div class="img" style="${bg(p.h)}" data-v="${p.id}"><span class="off">-${p.d}%</span>${icon(p.c,p.h)}<button class="wl ${wish[p.id]?'on':''}" data-w="${p.id}" aria-label="Wishlist">${wish[p.id]?'♥':'♡'}</button></div>
+<div class="cb"><small>${P[p.c][0]}</small><h3 data-v="${p.id}">${p.n}</h3><div class="st">${stars(p.r)}<i>${p.r}</i></div><div class="pr"><b>${$m(p.p)}</b><s>${$m(p.o)}</s></div>
+<div class="ac"><button class="btn sm" data-a="${p.id}">Add to Cart</button><button class="btn p sm" data-b="${p.id}">Buy Now</button></div></div></article>`}
+function renderFeat(){$('#feat').innerHTML=[...D].sort((a,b)=>b.pop-a.pop).slice(0,4).map(cardHTML).join('')}
+function filtered(){const q=$('#q').value.trim().toLowerCase(),c=$('#fc').value,m=+$('#fp').value,s=$('#fs').value;
+let l=D.filter(p=>(!q||(p.n+' '+p.desc+' '+P[p.c][0]).toLowerCase().includes(q))&&(c==='all'||p.c===c)&&p.p<=m&&(!WL||wish[p.id]));
+return l.sort((a,b)=>s==='lo'?a.p-b.p:s==='hi'?b.p-a.p:s==='rt'?b.r-a.r:b.pop-a.pop)}
+function renderShop(){const l=filtered();$('#pv').textContent=$m(+$('#fp').value);$('#rc').textContent=l.length+' products found';
+$('#grid').innerHTML=l.length?l.slice(0,shown).map(cardHTML).join(''):'<div class="empty">No products match these filters. Try a higher price or reset filters.</div>';
+$('#more').style.display=l.length>shown?'':'none'}
+function refresh(){renderFeat();renderShop();renderCart()}
+function add(id,n=1){cart[id]=(cart[id]||0)+n;save();renderCart();toast(D[id].n+' added to cart')}
+function renderCart(){const ids=Object.keys(cart);let n=0,sub=0;
+$('#ci').innerHTML=ids.length?ids.map(i=>{const p=D[i],q=cart[i];n+=q;sub+=q*p.p;return `<div class="row"><div class="t" style="${bg(p.h)}">${icon(p.c,p.h)}</div><div><h4>${p.n}</h4><small>${$m(p.p)} each</small><div class="q"><button data-q="${i}" data-d="-1" aria-label="Decrease">−</button><b>${q}</b><button data-q="${i}" data-d="1" aria-label="Increase">+</button></div></div><div style="text-align:right"><b>${$m(p.p*q)}</b><br><button class="rm" data-r="${i}">Remove</button></div></div>`}).join(''):'<p style="color:var(--mut);padding:30px 0;text-align:center">Your cart is empty. Add gear from the shop.</p>';
+const disc=coupon?Math.round(sub*.1):0,ship=sub&&sub<99?9:0;$('#cnt').textContent=n;$('#sub').textContent=$m(sub);$('#dr').style.display=disc?'flex':'none';$('#dv').textContent='−'+$m(disc);$('#ship').textContent=sub?(ship?$m(ship):'Free'):$m(0);$('#tot').textContent=$m(sub-disc+ship);
+$('#fsb').style.width=Math.min(100,sub/99*100)+'%';$('#fst').textContent=!sub?'Free shipping on orders over '+$m(99):sub>=99?'You unlocked free shipping':'Add '+$m(99-sub)+' more for free shipping'}
+const openCart=o=>{$('#side').classList.toggle('on',o);$('#ov').classList.toggle('on',o)};
+function openProduct(id){const p=D[id],rel=D.filter(x=>x.c===p.c&&x.id!==id).slice(0,3);
+const specs=[...p.sp,['Category',P[p.c][0]],['Warranty','2 years'],['Rating',p.r+' / 5']];
+$('#mc').innerHTML=`<div class="pd"><div class="img" style="${bg(p.h)}"><span class="off">-${p.d}%</span>${icon(p.c,p.h)}</div><div><h2>${p.n}</h2><div class="st">${stars(p.r)}<i>${p.r} rating</i></div><div class="pr" style="margin:10px 0"><b style="font-size:30px">${$m(p.p)}</b><s>${$m(p.o)}</s></div><p>${p.desc}</p>
+<table class="sp2">${specs.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('')}</table>
+<div class="qs"><span>Quantity</span><div class="q"><button id="qm" aria-label="Decrease">−</button><b id="qn">1</b><button id="qp" aria-label="Increase">+</button></div></div>
+<button class="btn p" id="pa" style="width:100%">Add to Cart</button></div></div>
+<div class="rel"><h3>Related products</h3><div class="pg">${rel.map(r=>`<div class="glass card"><div class="img" style="${bg(r.h)}" data-v="${r.id}">${icon(r.c,r.h)}</div><div class="cb"><h3 class="n" data-v="${r.id}">${r.n}</h3><div class="pr"><b style="font-size:17px">${$m(r.p)}</b></div></div></div>`).join('')}</div></div>`;
+let q=1;$('#qm').onclick=()=>{q=Math.max(1,q-1);$('#qn').textContent=q};$('#qp').onclick=()=>{q++;$('#qn').textContent=q};$('#pa').onclick=()=>{add(id,q);$('#md').classList.remove('on');openCart(true)};
+$('#md').classList.add('on');$('#md .mb').scrollTop=0}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-b],[data-w],[data-v],[data-q],[data-r],[data-c]');if(!t)return;const g=k=>t.dataset[k];
+if(g('w')!==undefined){e.stopPropagation();const i=g('w');wish[i]?delete wish[i]:wish[i]=1;save();refresh();return}
+if(g('a')!==undefined)add(+g('a'));else if(g('b')!==undefined){add(+g('b'));openCart(true)}
+else if(g('q')!==undefined){const i=g('q');cart[i]+=+g('d');if(cart[i]<1)delete cart[i];save();renderCart()}
+else if(g('r')!==undefined){delete cart[g('r')];save();renderCart()}
+else if(g('c')!==undefined){$('#fc').value=g('c');shown=8;renderShop();$('#shop').scrollIntoView()}
+else if(g('v')!==undefined)openProduct(+g('v'))});
+const rc=()=>$('#cats').innerHTML=Object.keys(P).map(k=>`<div class="glass cat" data-c="${k}" tabindex="0" role="button">${icon(k,{pc:270,lap:190,kb:150,ms:310,hs:200,mn:260,ch:170,ct:290}[k])}<h3>${P[k][0]}</h3></div>`).join('');
+rc();
+$('#cats').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.click()});
+$('#fc').innerHTML='<option value="all">All categories</option>'+Object.keys(P).map(k=>`<option value="${k}">${P[k][0]}</option>`).join('');
+['#q','#fc','#fp','#fs'].forEach(s=>$(s).addEventListener('input',()=>{shown=8;renderShop()}));
+$('#more').onclick=()=>{shown+=8;renderShop()};
+$('#reset').onclick=()=>{$('#q').value='';$('#fc').value='all';$('#fp').value=3000;$('#fs').value='pop';shown=8;renderShop()};
+$('#gs').addEventListener('keydown',e=>{if(e.key==='Enter'){$('#q').value=e.target.value;shown=8;renderShop();$('#shop').scrollIntoView()}});
+$('#heroImg').innerHTML=icon('pc',270,'#A855F7');$('#heroImg svg').style.maxHeight='320px';
+$('#cartBtn').onclick=()=>openCart(true);$('#cx').onclick=$('#ov').onclick=()=>{openCart(false);$('#md').classList.remove('on')};
+$('#mx').onclick=()=>$('#md').classList.remove('on');$('#md').addEventListener('click',e=>{if(e.target.id==='md')e.target.classList.remove('on')});
+$('#burger').onclick=()=>$('#links').classList.toggle('open');$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+$('#dealBtn').onclick=()=>{$('#fs').value='hi';$('#fc').value='all';$('#fp').value=3000;shown=8;renderShop();$('#shop').scrollIntoView()};
+$('#co').onclick=()=>{if(!Object.keys(cart).length)return toast('Your cart is empty');cart={};save();renderCart();openCart(false);toast('Order placed. Thanks for shopping!')};
+$('#nf').onsubmit=e=>{e.preventDefault();e.target.reset();toast('Subscribed. Check your inbox.')};
+$('#loginBtn').onclick=()=>{$('#mc').innerHTML=`<form class="auth" id="af"><h2>Login / Register</h2><input type="email" required placeholder="Email" aria-label="Email"><input type="password" required minlength="6" placeholder="Password (6+ characters)" aria-label="Password"><button class="btn p" style="width:100%;margin-top:8px">Continue</button></form>`;$('#md').classList.add('on');$('#af').onsubmit=e=>{e.preventDefault();$('#md').classList.remove('on');toast('Welcome to GAMEZONE')}};
+$('#rv').innerHTML=[['Hamza R.',5,'The Viper mouse is unreal. Arrived in two days and tracks perfectly in ranked.'],['Ayesha K.',5,'Bought the Horizon monitor and my aim improved overnight. Packaging was excellent.'],['Bilal S.',4,'Great chair for 8-hour sessions. Assembly took a while but support helped quickly.'],['Sara M.',5,'Phantom X9 runs everything at max settings and stays quiet. Worth every dollar.']].map(r=>`<div class="glass"><div class="st">${stars(r[1])}</div><p>${r[2]}</p><b>${r[0]}</b></div>`).join('');
+const end=(()=>{const d=new Date();d.setHours(24,0,0,0);return d.getTime()+2*864e5})();
+setInterval(tick=()=>{let t=Math.max(0,end-Date.now())/1e3|0;[['d',86400],['h',3600],['m',60],['s',1]].forEach(([k,v])=>{$('#'+k).textContent=String(t/v|0).padStart(2,'0');t%=v})},1000);tick();
+$('#curBtn').onclick=e=>{cur=cur==='USD'?'PKR':'USD';e.currentTarget.textContent=cur;refresh();toast('Prices shown in '+cur)};
+$('#wlBtn').onclick=e=>{WL=!WL;e.currentTarget.classList.toggle('on',WL);shown=8;renderShop();$('#shop').scrollIntoView();toast(WL?'Showing wishlist only':'Showing all products')};
+$('#cap').onclick=()=>{const v=$('#cin').value.trim().toUpperCase();if(v==='GAMER10'){coupon=true;renderCart();toast('Coupon applied: 10% off')}else toast('Invalid coupon code. Try GAMER10')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);$('#md').classList.remove('on')}});
+document.addEventListener('pointermove',e=>{const t=e.target.closest('.card,.cat,.hv');$$('.tl').forEach(x=>{if(x!==t){x.style.setProperty('--rx','0deg');x.style.setProperty('--ry','0deg');x.classList.remove('tl')}});if(!t||e.pointerType==='touch')return;const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;t.classList.add('tl');t.style.setProperty('--ry',px*14+'deg');t.style.setProperty('--rx',-py*14+'deg');t.style.setProperty('--mx',(px+.5)*100+'%');t.style.setProperty('--my',(py+.5)*100+'%')});
+const TH={neon:['Neon',0],inferno:['Inferno',110],matrix:['Matrix',-120],arctic:['Arctic Light',0]};
+function setTheme(t){document.documentElement.dataset.theme=t;HS=TH[t][1];try{localStorage.setItem('gz-th',t)}catch(e){}$('#thBtn').title='Theme: '+TH[t][0];rc();refresh();const c=getComputedStyle(document.documentElement).getPropertyValue('--pu').trim();$('#heroImg').innerHTML=icon('pc',0,c);$('#heroImg svg').style.maxHeight='320px'}
+$('#thBtn').onclick=()=>{const k=Object.keys(TH),n=k[(k.indexOf(document.documentElement.dataset.theme||'neon')+1)%k.length];setTheme(n);toast('Theme: '+TH[n][0])};
+let st='neon';try{st=localStorage.getItem('gz-th')||'neon'}catch(e){}if(!TH[st])st='neon';
+setTheme(st);
+</script></body></html>
